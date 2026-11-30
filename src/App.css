@@ -1,0 +1,812 @@
+/* ========================================
+   MEME FINDER — DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #eeeef2;
+  background: #111216;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --background: #111216;
+  --surface: #18191f;
+  --surface-hover: #202128;
+  --border: #292a32;
+  --text: #eeeef2;
+  --muted: #898b98;
+  --accent: #a58bfa;
+  --accent-bg: #292239;
+}
+
+/* RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  margin-left: 250px;
+}
+
+.page-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 34px 42px 60px;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 250px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  background: #15161b;
+  border-right: 1px solid var(--border);
+  z-index: 20;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 62px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: #9276e8;
+  color: white;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-label {
+  padding-left: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border: none;
+  border-radius: 8px;
+  color: #a6a7b1;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--surface-hover);
+  color: white;
+}
+
+.sidebar-link.active {
+  background: var(--accent-bg);
+  color: #c2afff;
+}
+
+.sidebar-link-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 8px;
+  color: #a4a5af;
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7cc99c;
+}
+
+.sidebar-version {
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--border);
+  color: #666873;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.main-header {
+  padding: 34px 42px 29px;
+  border-bottom: 1px solid var(--border);
+  background: #14151a;
+}
+
+.header-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.header-eyebrow,
+.gallery-count {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.header-heading h1 {
+  margin: 9px 0 5px;
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.header-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.count-number {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.count-label {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.header-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #30283e;
+  color: #cbbaff;
+  font-weight: 700;
+}
+
+/* ========================================
+   SEARCH BAR
+======================================== */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 19px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.search-container:focus-within {
+  border-color: #8069c7;
+  box-shadow: 0 0 0 3px rgba(165, 139, 250, 0.08);
+}
+
+.search-icon {
+  display: flex;
+  color: var(--muted);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.search-input::placeholder {
+  color: #71737e;
+}
+
+.search-shortcut {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.search-clear {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 21px;
+}
+
+/* ========================================
+   GALLERY
+======================================== */
+
+.gallery-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 42px 0 23px;
+}
+
+.gallery-toolbar h2,
+.import-heading h2 {
+  margin: 8px 0 5px;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+
+.gallery-toolbar p,
+.import-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ========================================
+   MEME CARDS
+======================================== */
+
+.meme-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.meme-card:hover {
+  transform: translateY(-4px);
+  border-color: #554574;
+}
+
+.meme-image-container {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #22232a;
+}
+
+.meme-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.meme-card:hover .meme-image {
+  transform: scale(1.04);
+}
+
+.meme-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+  opacity: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  transition: 0.2s ease;
+}
+
+.meme-card:hover .meme-overlay {
+  opacity: 1;
+}
+
+.meme-view-button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+
+.meme-type-badge {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: rgba(15, 15, 20, 0.8);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.meme-card-info {
+  padding: 14px;
+}
+
+.meme-card-info h3 {
+  overflow: hidden;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meme-card-info p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.meme-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.meme-tag {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #29252f;
+  color: #b7a5e7;
+  font-size: 9px;
+}
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  color: var(--accent);
+  font-size: 42px;
+}
+
+.empty-state h2 {
+  font-size: 17px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   MODAL
+======================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.meme-modal {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.meme-modal > img {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #101116;
+}
+
+.modal-info {
+  padding: 20px;
+}
+
+.modal-info h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.modal-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 21px;
+}
+
+/* ========================================
+   IMPORT PAGE
+======================================== */
+
+.import-heading {
+  margin-bottom: 30px;
+}
+
+.upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 270px;
+  padding: 30px;
+  border: 1px dashed #45404f;
+  border-radius: 12px;
+  background: #19181f;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.upload-zone:hover {
+  border-color: var(--accent);
+  background: #201d29;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 25px;
+}
+
+.upload-zone h3 {
+  margin: 5px 0 0;
+  font-size: 15px;
+}
+
+.upload-zone p,
+.upload-zone small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.upload-button,
+.import-submit {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 7px;
+  background: #8069c7;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.import-list {
+  margin-top: 30px;
+}
+
+.import-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.import-list-header h3 {
+  font-size: 14px;
+}
+
+.import-list-header span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.import-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.import-preview {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.import-item-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.import-item-info strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.import-item-info small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.import-item-info textarea {
+  width: 100%;
+  padding: 9px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  background: #111216;
+  color: white;
+  font-size: 11px;
+}
+
+.remove-file {
+  border: none;
+  background: transparent;
+  color: #a0a0aa;
+  font-size: 22px;
+}
+
+.remove-file:hover {
+  color: #ff7777;
+}
+
+.import-submit {
+  margin-top: 15px;
+}
+
+.import-message {
+  color: #8ed5a9;
+  font-size: 12px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+  .meme-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 75px;
+    padding: 25px 10px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 50px;
+  }
+
+  .sidebar-brand > span,
+  .sidebar-label,
+  .sidebar-link > span:last-child,
+  .sidebar-status,
+  .sidebar-version {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .main-content {
+    margin-left: 75px;
+  }
+
+  .main-header {
+    padding: 25px;
+  }
+
+  .page-container {
+    padding: 25px;
+  }
+
+  .meme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .main-header {
+    padding: 22px 17px;
+  }
+
+  .page-container {
+    padding: 22px 15px;
+  }
+
+  .header-heading h1 {
+    font-size: 22px;
+  }
+
+  .header-info {
+    gap: 12px;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .meme-grid {
+    gap: 10px;
+  }
+
+  .meme-card-info {
+    padding: 10px;
+  }
+
+  .meme-card-info h3 {
+    font-size: 11px;
+  }
+
+  .meme-card-info p {
+    font-size: 10px;
+  }
+
+  .sidebar {
+    width: 60px;
+    padding: 20px 7px;
+  }
+
+  .main-content {
+    margin-left: 60px;
+  }
+
+  .header-avatar {
+    display: none;
+  }
+
+  .import-item {
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .import-preview {
+    width: 55px;
+    height: 55px;
+  }
+}
